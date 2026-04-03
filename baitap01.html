@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 1 - Danh sách sản phẩm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Bài 1: Danh sách sản phẩm</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Trang chủ</a>
+    <a href="baitap01.html">Bài 1</a>
+    <a href="baitap02.html">Bài 2</a>
+    <a href="baitap03.html">Bài 3</a>
+    <a href="about.html">Trả lời lý thuyết</a>
+    <a href="baitap18.html">Bài tập 18</a>
+    <a href="baitap19.html">Bài tập 19</a>
+    <a href="contact.html">Thông tin điểm danh</a>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Tìm kiếm sản phẩm</h2>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm...">
+        <button onclick="searchProduct()">Tìm kiếm</button>
+        <button onclick="resetProducts()">Hiển thị lại</button>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section>
+      <div id="productList" class="product-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Bài 1</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

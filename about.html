@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lý Thuyết</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Phần Trả Lời Lý Thuyết</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Trang chủ</a>
+    <a href="baitap01.html">Bài 1</a>
+    <a href="baitap02.html">Bài 2</a>
+    <a href="baitap03.html">Bài 3</a>
+    <a href="about.html">Trả lời lý thuyết</a>
+    <a href="baitap18.html">Bài tập 18</a>
+    <a href="baitap19.html">Bài tập 19</a>
+    <a href="contact.html">Thông tin điểm danh</a>
+  </nav>
+
+<main class="container">
+
+  <section class="card">
+    <h2>Câu 1</h2>
+
+    <p>- Khi một phần tử được đặt là <strong>position: relative</strong>, nó vẫn giữ nguyên vị trí ban đầu trong luồng bố cục của trang. Sau đó, ta có thể dịch chuyển nó bằng các thuộc tính như top, left, right, bottom. Tuy nhiên, khoảng không gian ban đầu của phần tử vẫn được giữ lại.</p>
+
+    <p>- Khi một phần tử được đặt là <strong>position: absolute</strong>, nó sẽ bị tách ra khỏi luồng bố cục bình thường của trang. Nghĩa là các phần tử khác sẽ xem như nó không còn chiếm chỗ nữa. Vị trí của nó sẽ được tính dựa trên phần tử cha gần nhất có position khác static.</p>
+
+    <p><strong>* Ví dụ:</strong></p>
+
+    <pre>
+.sale-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: red;
+  color: white;
+  padding: 5px 10px;
+}
+    </pre>
+
+    <p>Trong trường hợp này, nếu ảnh hoặc card thay đổi kích thước theo màn hình, badge vẫn bám đúng vị trí trong card nếu cha được đặt relative.</p>
+
+    <pre>
+.product-card {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+    </pre>
+
+    <p><strong>* Responsive & deploy:</strong></p>
+    <ul>
+      <li>Lạm dụng absolute → dễ vỡ layout trên mobile</li>
+      <li>Nên kết hợp flexbox/grid</li>
+      <li>Khi deploy (GitHub Pages, Netlify) lỗi sẽ lộ rõ trên nhiều thiết bị</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Câu 2</h2>
+
+    <p><strong>Quy trình:</strong></p>
+    <ul>
+      <li>Mua domain (vd: mysite.com)</li>
+      <li>Chuẩn bị code (HTML/CSS/JS)</li>
+      <li>Deploy lên hosting (GitHub, Netlify)</li>
+      <li>Trỏ domain qua DNS</li>
+    </ul>
+
+    <p><strong>DNS là gì:</strong></p>
+    <ul>
+      <li>Chuyển domain → IP/hosting</li>
+      <li>Giống “bản đồ dẫn đường” đến website</li>
+    </ul>
+
+    <p><strong>Công cụ deploy:</strong></p>
+    <ul>
+      <li>GitHub Pages</li>
+      <li>Netlify</li>
+    </ul>
+
+    <p><strong>Rủi ro:</strong></p>
+    <ul>
+      <li>Sai DNS → web không vào được</li>
+      <li>Không HTTPS → không an toàn</li>
+      <li>Lộ API key / code → bị hack</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Câu 3</h2>
+
+    <p><strong>* So sánh về scope:</strong></p>
+    <ul>
+      <li>var có phạm vi theo hàm</li>
+      <li>let có phạm vi theo khối</li>
+      <li>const giống let nhưng không gán lại</li>
+    </ul>
+
+    <p><strong>* So sánh về hoisting:</strong></p>
+    <ul>
+      <li>var → undefined</li>
+      <li>let, const → lỗi nếu dùng trước</li>
+    </ul>
+
+    <p><strong>* Ví dụ lỗi:</strong></p>
+
+    <pre>
+for (var i = 0; i < 3; i++) {
+  setTimeout(function () {
+    console.log(i);
+  }, 1000);
+}
+    </pre>
+
+    <p><strong>* Giải thích:</strong></p>
+    <p>Do var có function scope nên tất cả callback dùng chung biến i, khi chạy thì i = 3.</p>
+
+    <p><strong>* Cách sửa:</strong></p>
+
+    <pre>
+for (let i = 0; i < 3; i++) {
+  setTimeout(function () {
+    console.log(i);
+  }, 1000);
+}
+    </pre>
+  </section>
+
+  <section class="card">
+    <h2>Câu 4</h2>
+
+    <p>- Khái niệm: Gắn event ở phần tử cha, xử lý cho phần tử con và dựa vào event bubbling.</p>
+
+    <p><strong>* Ví dụ:</strong></p>
+
+    <pre>
+document.querySelector("#list").addEventListener("click", function(e) {
+  if (e.target.classList.contains("delete-btn")) {
+    console.log("Xóa item");
+  }
+});
+    </pre>
+
+    <p><strong>* Lợi ích:</strong></p>
+    <ul>
+      <li>Ít event hơn → nhẹ hơn</li>
+      <li>Tự áp dụng cho phần tử mới</li>
+      <li>Tăng hiệu suất website</li>
+    </ul>
+  </section>
+
+</main>
